@@ -16,6 +16,15 @@
   color: var(--color-info-500);
 }
 
+.woocommerce-info {
+  border-top-color: var(--color-info-500);
+  background-color: var(--color-info-50);
+}
+
+.woocommerce-info::before {
+  color: var(--color-info-500);
+}
+
 .woocommerce-success {
   border-top-color: var(--color-success-500);
   background-color: var(--color-success-50);
@@ -34,7 +43,7 @@
   }
 
   &:focus-visible {
-    outline: var(--color-brand-600) solid 2px;
+    outline: var(--color-primary-600) solid 2px;
     outline-offset: 4px;
     z-index: 1;
   }

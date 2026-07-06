@@ -8,12 +8,12 @@
 
 .woocommerce div.product form.cart .button {
   transition: background-color 0.3s ease;
-  background-color: #a64826;
+  background-color: var(--color-accent-500);
   border: none;
-  color: #fff;
+  color: var(--color-primary-900);
 
   &:hover {
-    background-color: #8c4024;
+    background-color: var(--color-accent-600);
   }
 }
 
@@ -21,13 +21,13 @@
 .woocommerce:where(body:not(.woocommerce-uses-block-theme))
   div.product
   span.price {
-  color: var(--color-brand-500);
+  color: var(--color-primary-500);
   font-weight: 600;
   font-size: var(--head-5);
 }
 
 .woocommerce:where(body:not(.woocommerce-uses-block-theme)) div.product .stock {
-  color: var(--color-brand-500);
+  color: var(--color-primary-500);
   font-weight: 600;
   font-size: 1rem !important;
 }

@@ -33,7 +33,7 @@ body.single-product .content-area {
   .select2-results__option--highlighted[aria-selected],
 .select2-container--default
   .select2-results__option--highlighted[data-selected] {
-  background-color: var(--color-brand-500);
+  background-color: var(--color-primary-500);
   color: #fff;
 }
 
@@ -42,7 +42,7 @@ body.single-product .content-area {
 }
 
 .woocommerce .star-rating {
-  color: var(--color-brand-500);
+  color: var(--color-accent-500);
 }
 
 .woocommerce {

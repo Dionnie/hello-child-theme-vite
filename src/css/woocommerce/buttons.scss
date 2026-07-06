@@ -30,14 +30,14 @@
   input.button {
   border-radius: 8px;
   font-weight: 600;
-  background-color: var(--color-brand-500);
+  background-color: var(--color-primary-500);
   color: #fff;
   font-weight: 400;
   transition:
     background-color 0.3s ease,
     color 0.3s ease,
     opacity 0.3s ease;
-  border: 1px solid var(--color-brand-500);
+  border: 1px solid var(--color-primary-500);
 }
 
 .woocommerce:where(body:not(.woocommerce-block-theme-has-button-styles))
@@ -70,7 +70,7 @@
   )
   .woocommerce
   input.button:hover {
-  background-color: var(--color-brand-600);
+  background-color: var(--color-primary-600);
   color: #fff;
 }
 
@@ -257,6 +257,6 @@
   )
   .woocommerce
   input.button:disabled[disabled]:hover {
-  background-color: var(--color-brand-500);
+  background-color: var(--color-primary-500);
   color: #fff;
 }

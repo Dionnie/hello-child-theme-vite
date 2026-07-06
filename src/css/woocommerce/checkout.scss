@@ -32,12 +32,12 @@
   width: 100%;
   font-weight: 500;
   transition: background-color 0.3s ease;
-  background-color: #a64826;
+  background-color: var(--color-accent-500);
   border: none;
-  color: #fff;
+  color: var(--color-primary-900);
 
   &:hover {
-    background-color: #8c4024;
+    background-color: var(--color-accent-600);
   }
 }
 

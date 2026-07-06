@@ -1,7 +1,7 @@
 @use "sass:math";
 
 // --- GLOBAL UTOPIA CONFIGURATION ---
-$utopia-min-viewport: 360 !default;
+$utopia-min-viewport: 320 !default;
 $utopia-max-viewport: 1280 !default;
 $utopia-min-base: 16 !default;
 $utopia-max-base: 18 !default;
@@ -18,8 +18,8 @@ $utopia-max-scale: 1.333 !default;
 @function fluid-clamp(
   $min-size,
   $max-size,
-  $min-viewport: 360,
-  $max-viewport: 1240
+  $min-viewport: 320,
+  $max-viewport: 1440
 ) {
   $slope: math.div($max-size - $min-size, $max-viewport - $min-viewport);
   $y-intercept: $min-size - ($min-viewport * $slope);

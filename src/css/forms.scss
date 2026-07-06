@@ -2,7 +2,7 @@ input,
 textarea,
 select,
 button {
-  border: 1px solid var(--color-gray-200);
+  border: 1px solid var(--color-neutral-200);
   border-radius: 0.5em;
   padding: 0.4em 0.6em;
   font-size: inherit;
@@ -15,30 +15,30 @@ textarea {
 
 button {
   & {
-    background: var(--color-brand-500);
+    background: var(--color-primary-500);
     color: #fff;
     transition: background-color 0.3s ease;
     cursor: pointer;
   }
 
   &:hover {
-    background: var(--color-brand-600);
+    background: var(--color-primary-600);
   }
 
   &:active {
-    background: var(--color-brand-700);
+    background: var(--color-primary-700);
   }
 }
 
 input[type="radio"],
 input[type="checkbox"] {
-  accent-color: var(--color-brand-500);
+  accent-color: var(--color-primary-500);
 }
 
 input[type="checkbox"] {
   width: 24px;
   height: 24px;
-  cursor: pointer; /* Enhances user experience */
+  cursor: pointer;
 }
 
 select {

@@ -1,12 +1,12 @@
 .woocommerce table.shop_table {
   & {
-    border: 1px solid var(--color-gray-200);
+    border: 1px solid var(--color-neutral-200);
     border-radius: 8px;
     overflow: hidden;
   }
 
   thead {
-    color: var(--color-gray-500);
+    color: var(--color-neutral-500);
     text-transform: uppercase;
     font-size: 14px;
     letter-spacing: 1px;
@@ -14,7 +14,7 @@
 }
 
 .woocommerce table.shop_table td {
-  border-top: 1px solid var(--color-gray-200);
+  border-top: 1px solid var(--color-neutral-200);
 }
 
 .woocommerce table.my_account_orders td,

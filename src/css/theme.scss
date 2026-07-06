@@ -4,7 +4,6 @@
 @use "./forms.scss";
 @use "./woocommerce/woocommerce.scss";
 
-svg {
-  fill: none;
-  stroke: white;
+body {
+  background-color: var(--color-primary-50);
 }
