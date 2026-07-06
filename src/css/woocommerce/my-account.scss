@@ -4,19 +4,29 @@
 }
 
 .woocommerce-account .woocommerce-MyAccount-navigation {
-  ul {
-    border-radius: 6px;
+  & {
+    border-radius: 8px;
+    padding: 1rem;
+    background-color: var(--color-primary-100);
     border: 1px solid var(--color-neutral-200);
+  }
+
+  ul {
     overflow: hidden;
     list-style-type: none;
     margin: 0;
     padding: 0;
     display: flex;
+    gap: 6px;
     flex-direction: column;
   }
 
   li {
+    border-radius: 6px;
     background-color: var(--color-primary-50);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
 
   li a {
@@ -83,5 +93,11 @@
 }
 
 .woocommerce table.my_account_orders .button {
-  padding: 0.4em 0.8em;
+  border-radius: 25rem;
+  background-color: transparent;
+  color: var(--color-primary-900);
+
+  &:hover {
+    background-color: var(--color-primary-100);
+  }
 }

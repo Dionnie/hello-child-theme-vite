@@ -43,7 +43,7 @@
   }
 
   &:focus-visible {
-    outline: var(--color-primary-600) solid 2px;
+    outline: var(--color-accent-500) solid 2px;
     outline-offset: 4px;
     z-index: 1;
   }
