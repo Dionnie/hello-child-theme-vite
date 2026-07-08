@@ -77,12 +77,12 @@
   --color-warning-900: #7d430d;
 
   /* Success */
-  --color-success-50: #f1f9f5;
+  --color-success-50: #fff;
   --color-success-500: #2e8555;
   --color-success-900: #134026;
 
   /* Info */
-  --color-info-50: #f0f5f7;
+  --color-info-50: #fff;
   --color-info-500: #4b8ca3;
   --color-info-900: #244c5a;
 
@@ -91,4 +91,29 @@
      ========================================================================== */
   --color-white: #ffffff;
   --color-black: #000000;
+
+  /* ==========================================================================
+     6. SHADOWS
+     ==========================================================================
+     Neutral shadows.
+     Can later be changed to use the primary color tint if desired.
+  */
+
+  /* Shadow color */
+  --shadow-color: rgb(23 31 36 / 0.18);
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgb(23 31 36 / 0.06);
+  --shadow-sm: 0 1px 3px rgb(23 31 36 / 0.1), 0 1px 2px rgb(23 31 36 / 0.06);
+  --shadow-md: 0 4px 6px rgb(23 31 36 / 0.1), 0 2px 4px rgb(23 31 36 / 0.06);
+  --shadow-lg: 0 10px 15px rgb(23 31 36 / 0.1), 0 4px 6px rgb(23 31 36 / 0.05);
+  --shadow-xl:
+    0 20px 25px rgb(23 31 36 / 0.12), 0 8px 10px rgb(23 31 36 / 0.05);
+  --shadow-2xl: 0 25px 50px rgb(23 31 36 / 0.25);
+
+  /* Inset */
+  --shadow-inset: inset 0 2px 4px rgb(23 31 36 / 0.06);
+
+  /* Focus ring */
+  --shadow-focus: 0 0 0 3px rgb(18 69 89 / 0.2);
 }

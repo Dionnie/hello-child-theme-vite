@@ -19,7 +19,7 @@
 .woocommerce ul.products li.product .woocommerce-loop-category__title,
 .woocommerce ul.products li.product .woocommerce-loop-product__title,
 .woocommerce ul.products li.product h3 {
-  color: #1f1f1f;
+  color: var(--color-primary-900);
 }
 
 .woocommerce ul.products li.product .price {

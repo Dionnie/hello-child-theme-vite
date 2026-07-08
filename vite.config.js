@@ -18,12 +18,12 @@ export default defineConfig({
   plugins: [
     laravel({
       input: ["src/js/theme.js", "src/css/theme.scss"],
-      refresh: [".//*.php"],
+      refresh: ["**/*.php"],
     }),
     react(),
   ],
   base:
     process.env.NODE_ENV === "production"
-      ? "/wp-content/themes/hello-theme-child-master/public/build/"
+      ? "/wp-content/themes/gift-paws/public/build/"
       : "/",
 });

@@ -1,8 +1,9 @@
 .woocommerce table.shop_table {
   & {
     border: 1px solid var(--color-neutral-200);
-    border-radius: 8px;
+    border-radius: 6px;
     overflow: hidden;
+    background: #fff;
   }
 
   thead {
@@ -19,5 +20,5 @@
 
 .woocommerce table.my_account_orders td,
 .woocommerce table.my_account_orders th {
-  padding: 8px 8px;
+  padding: 0.6rem;
 }
