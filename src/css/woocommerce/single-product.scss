@@ -1,3 +1,6 @@
+@use "../abstracts/_buttons" as *;
+@use "../abstracts/__colors" as colors;
+
 .woocommerce div.product div.images img {
   border-radius: 1em;
 }
@@ -7,14 +10,7 @@
 }
 
 .woocommerce div.product form.cart .button {
-  transition: background-color 0.3s ease;
-  background-color: var(--color-accent-500);
-  border: none;
-  color: var(--color-primary-900);
-
-  &:hover {
-    background-color: var(--color-accent-600);
-  }
+  @include button-variant(colors.$secondary-600);
 }
 
 .woocommerce:where(body:not(.woocommerce-uses-block-theme)) div.product p.price,

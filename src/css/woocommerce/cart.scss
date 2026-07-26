@@ -9,7 +9,7 @@
 .woocommerce table.cart td.actions,
 .woocommerce-page #content table.cart td.actions,
 .woocommerce-page table.cart td.actions {
-  padding: 1em;
+  padding: 1rem;
 }
 
 @media only screen and (max-width: 768px) {
@@ -25,10 +25,11 @@
   font-size: 1em;
   font-weight: 500;
   transition: background-color 0.3s ease;
-  background-color: var(--color-accent-500);
   border: none;
-  color: #fff;
+  background-color: var(--e-global-color-secondary-600);
+  color: var(--e-global-color-secondary-50);
+
   &:hover {
-    background-color: var(--color-accent-600);
+    background-color: var(--e-global-color-secondary-700);
   }
 }

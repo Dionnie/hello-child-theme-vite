@@ -1,6 +1,8 @@
+@use "../abstracts/variables.scss" as *;
+
 .woocommerce table.shop_table {
   & {
-    border: 1px solid var(--color-neutral-200);
+    border: $form-border;
     border-radius: 6px;
     overflow: hidden;
     background: #fff;
@@ -14,11 +16,43 @@
   }
 }
 
+.woocommerce table.shop_table th {
+  padding: 0.8rem 1rem;
+  line-height: 1;
+}
+
 .woocommerce table.shop_table td {
-  border-top: 1px solid var(--color-neutral-200);
+  border-top: $form-border;
+  padding: 0.8rem 1rem;
+  line-height: 1;
+}
+
+.woocommerce table.shop_table thead th {
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.8rem 1rem;
+  line-height: 1;
+  background-color: #f8f9fa;
+  color: #495057;
+  border: 1px solid transparent;
+}
+
+.woocommerce table.my_account_orders {
+  font-size: 1rem;
 }
 
 .woocommerce table.my_account_orders td,
 .woocommerce table.my_account_orders th {
-  padding: 0.6rem;
+  padding: 0.8rem 1rem;
+}
+
+.woocommerce table.my_account_orders .button {
+  border-radius: 25rem;
+  background-color: transparent;
+  border: 1px solid var(--color-neutral-300);
+  color: var(--color-neutral-700);
+
+  &:hover {
+    background-color: var(--color-primary-100);
+  }
 }

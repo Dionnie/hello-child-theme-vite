@@ -1,5 +1,6 @@
-.woocommerce ul.products li.product .woocommerce-placeholder {
-  border-radius: 1rem;
+.woocommerce ul.products li.product .woocommerce-placeholder,
+.woocommerce ul.products li.product .attachment-woocommerce_thumbnail {
+  border-radius: 8px;
 }
 
 .woocommerce ul.products li.product .button {

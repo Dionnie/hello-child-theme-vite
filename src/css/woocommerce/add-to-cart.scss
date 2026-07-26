@@ -1,3 +1,6 @@
+@use "../abstracts/_buttons" as *;
+@use "../abstracts/__colors" as colors;
+
 .woocommerce .quantity {
   & {
     display: flex;
@@ -6,7 +9,9 @@
   }
 
   .qty-set {
-    min-width: 40px;
+    @include button-variant(colors.$primary-700);
+    padding-inline: 1rem;
+    text-align: center;
   }
 
   input[type="number"] {

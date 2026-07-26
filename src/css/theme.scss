@@ -3,7 +3,3 @@
 @use "./colors";
 @use "./forms.scss";
 @use "./woocommerce/woocommerce.scss";
-
-body {
-  background-color: var(--color-primary-50);
-}

@@ -24,6 +24,6 @@ export default defineConfig({
   ],
   base:
     process.env.NODE_ENV === "production"
-      ? "/wp-content/themes/gift-paws/public/build/"
+      ? "/wp-content/themes/hello-elementor-child/public/build/"
       : "/",
 });

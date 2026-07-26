@@ -1,7 +1,10 @@
+@use "../abstracts/_buttons" as *;
+@use "../abstracts/__colors" as colors;
+
 #add_payment_method #payment,
 .woocommerce-cart #payment,
 .woocommerce-checkout #payment {
-  background: rgba(80, 108, 65, 0.14);
+  background: white;
   border-radius: 5px;
 }
 
@@ -28,19 +31,17 @@
 
 .woocommerce #payment #place_order,
 .woocommerce-page #payment #place_order {
-  padding: 1em;
+  @include button-variant(colors.$secondary-600);
   width: 100%;
-  font-weight: 500;
-  transition: background-color 0.3s ease;
-  background-color: var(--color-accent-500);
-  border: none;
-  color: var(--color-primary-900);
-
-  &:hover {
-    background-color: var(--color-accent-600);
-  }
+  padding: 1rem 1.5rem;
 }
 
+.woocommerce-no-available-payment-methods-message {
+  font-size: 16px;
+  display: block;
+  line-height: 1.5;
+}
 .woocommerce-privacy-policy-text {
   font-size: 16px;
+  margin-bottom: 1rem;
 }

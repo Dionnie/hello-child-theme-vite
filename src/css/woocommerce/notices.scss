@@ -1,52 +1,57 @@
-.woocommerce-error {
-  border-top-color: var(--color-error-500);
-  background-color: var(--color-error-50);
-}
+@mixin wc-alert($theme) {
+  $color-main: var(--color-#{$theme}-500);
+  $color-bg: var(--color-#{$theme}-50);
 
-.woocommerce-error::before {
-  color: var(--color-error-500);
-}
+  border: 1px solid $color-main;
+  background-color: $color-bg;
 
-.woocommerce-message {
-  border-top-color: var(--color-info-500);
-  background-color: var(--color-info-50);
-}
+  &::before {
+    color: $color-main;
+  }
 
-.woocommerce-message::before {
-  color: var(--color-info-500);
-}
+  &:focus-visible {
+    outline: none;
+    color: $color-bg;
+    background-color: $color-main;
+    z-index: 1;
 
-.woocommerce-info {
-  border-top-color: var(--color-info-500);
-  background-color: var(--color-info-50);
-}
+    &::before {
+      color: $color-bg;
+    }
+  }
 
-.woocommerce-info::before {
-  color: var(--color-info-500);
-}
-
-.woocommerce-success {
-  border-top-color: var(--color-success-500);
-  background-color: var(--color-success-50);
-}
-
-.woocommerce-success::before {
-  color: var(--color-success-500);
+  & button,
+  & a {
+    background-color: $color-main !important;
+    border: 1px solid $color-main !important;
+    color: #fff !important;
+  }
 }
 
 .woocommerce-error,
 .woocommerce-message,
 .woocommerce-info,
 .woocommerce-success {
-  & {
-    border-radius: 4px;
-    box-shadow: var(--shadow-md);
-    transition: outline 0.3s ease box-shadow 0.3s ease;
-  }
+  display: flex;
+  align-items: center;
 
-  &:focus-visible {
-    outline: var(--color-primary-600) solid 2px;
-    outline-offset: 4px;
-    z-index: 1;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  transition:
+    outline 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+$alerts: (
+  "error": "error",
+  "message": "info",
+  "info": "info",
+  "success": "success",
+);
+
+@each $type, $theme in $alerts {
+  .woocommerce-#{$type} {
+    @include wc-alert($theme);
   }
 }

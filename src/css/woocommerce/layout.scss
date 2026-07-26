@@ -2,6 +2,7 @@
 .woocommerce form .form-row-last,
 .woocommerce-page form .form-row-first,
 .woocommerce-page form .form-row-last {
-  width: calc(50% - 0.5em);
+  width: calc(50% - 0.5rem);
   overflow: visible;
+  padding: 0;
 }

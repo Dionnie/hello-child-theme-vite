@@ -1,3 +1,5 @@
+@use "../abstracts/variables.scss" as *;
+
 :root {
   --woocommerce: var(--color-primary-500);
 
@@ -18,7 +20,7 @@
   --wc-content-bg: #ffffff;
   --wc-subtext: #6b7280;
 
-  --wc-form-border-color: var(--color-neutral-300);
+  --wc-form-border-color: #{$form-border-color};
   --wc-form-border-radius: 8px;
   --wc-form-border-width: 1px;
 

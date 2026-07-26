@@ -1,0 +1,8 @@
+1. npm i
+2. npm run build
+3. check hello parent theme installed
+- disable colors
+4. check permalinks
+5. on hello theme settings
+disable stuff
+

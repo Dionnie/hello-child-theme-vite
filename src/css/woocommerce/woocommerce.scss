@@ -4,8 +4,8 @@
 @use "./table.scss";
 @use "./notices.scss";
 @use "./product-grid.scss";
-@use "./product-grid-item.scss";
-@use "./product-grid-pagination.scss";
+@use "./product-grid__item.scss";
+@use "./product-grid__pagination.scss";
 @use "./single-product.scss";
 @use "./cart.scss";
 @use "./checkout.scss";
@@ -18,15 +18,21 @@
 body.archive .content-area,
 body.woocommerce-shop .content-area,
 body.single-product .content-area {
-  padding-inline-start: max(2rem, calc((100% - 1140px) / 2));
-  padding-inline-end: max(2rem, calc((100% - 1140px) / 2));
+  padding-inline-start: max(2rem, calc((100% - 1280px) / 2));
+  padding-inline-end: max(2rem, calc((100% - 1280px) / 2));
+  padding-block: 5rem;
 
   @media (max-width: 767px) {
     & {
-      padding-inline-start: max(1rem, calc((100% - 1140px) / 2));
-      padding-inline-end: max(1rem, calc((100% - 1140px) / 2));
+      padding-inline-start: max(1rem, calc((100% - 1280px) / 2));
+      padding-inline-end: max(1rem, calc((100% - 1280px) / 2));
+      padding-block: 4rem;
     }
   }
+}
+
+.woocommerce-form {
+  background-color: #fff;
 }
 
 .select2-container--default
@@ -58,5 +64,16 @@ body.single-product .content-area {
     font-size: var(--step-2);
     line-height: 1;
     margin-block: 0.6em;
+  }
+}
+
+// Fix spacing of toggable forms e.g. login form or coupon form on checkout
+.woocommerce div[class$="-toggle"] {
+  & > div.woocommerce-info {
+    margin: 0;
+  }
+
+  & ~ form {
+    margin: 0.8rem 0 1rem 0;
   }
 }

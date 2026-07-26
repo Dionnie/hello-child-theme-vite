@@ -66,25 +66,25 @@
   /* ==========================================================================
      4. UTILITY COLORS
      ========================================================================== */
-  /* Error */
-  --color-error-50: #fdf2f2;
-  --color-error-500: #c94a4a;
-  --color-error-900: #7a2424;
+  /* Error - Brighter, more urgent red */
+  --color-error-50: #fef2f2;
+  --color-error-500: #dc2626;
+  --color-error-900: #7f1d1d;
 
-  /* Warning */
-  --color-warning-50: #fefaf2;
-  --color-warning-500: #d9822b;
-  --color-warning-900: #7d430d;
+  /* Warning - Vibrant, high-contrast amber */
+  --color-warning-50: #fffbeb;
+  --color-warning-500: #d97706;
+  --color-warning-900: #78350f;
 
-  /* Success */
-  --color-success-50: #fff;
-  --color-success-500: #2e8555;
-  --color-success-900: #134026;
+  /* Success - Clear, rich green (no longer white) */
+  --color-success-50: #f0fdf4;
+  --color-success-500: #16a34a;
+  --color-success-900: #14532d;
 
-  /* Info */
-  --color-info-50: #fff;
-  --color-info-500: #4b8ca3;
-  --color-info-900: #244c5a;
+  /* Info - Punchy, classic blue (no longer white) */
+  --color-info-50: #eff6ff;
+  --color-info-500: #2563eb;
+  --color-info-900: #1e3a8a;
 
   /* ==========================================================================
      5. ABSOLUTE NEUTRALS

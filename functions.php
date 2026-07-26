@@ -71,3 +71,23 @@ add_action('woocommerce_before_quantity_input_field', function () {
 add_action('woocommerce_after_quantity_input_field', function () {
     echo '<button type="button" class="qty-set qty-plus">+</button>';
 });
+
+// https://stackoverflow.com/questions/62893614/move-coupon-form-before-subtotal-in-woocommerce-checkout
+remove_action('woocommerce_before_checkout_form', 'woocommerce_checkout_coupon_form', 10);
+add_action('woocommerce_review_order_after_cart_contents', 'woocommerce_checkout_coupon_form_custom');
+function woocommerce_checkout_coupon_form_custom()
+{
+    echo '<tr class="coupon-form"><td colspan="2">';
+
+    wc_get_template(
+        'checkout/form-coupon.php',
+        array(
+            'checkout' => WC()->checkout(),
+        )
+    );
+    echo '</tr></td>';
+}
+
+
+// Disable block-based cart
+add_filter('woocommerce_blocks_enable_cart', '__return_false');

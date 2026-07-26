@@ -1,6 +1,6 @@
 {
   "src/css/theme.scss": {
-    "file": "assets/theme-93nykYrC.css",
+    "file": "assets/theme-C7kY_LUy.css",
     "src": "src/css/theme.scss",
     "isEntry": true,
     "name": "theme",
@@ -15,6 +15,10 @@
   "src/fonts/fraunces-v38-latin-regular.woff2": {
     "file": "assets/fraunces-v38-latin-regular-6IfK1voy.woff2",
     "src": "src/fonts/fraunces-v38-latin-regular.woff2"
+  },
+  "src/fonts/gGoodFood.ttf": {
+    "file": "assets/gGoodFood-Cj25SHxs.ttf",
+    "src": "src/fonts/gGoodFood.ttf"
   },
   "src/fonts/manrope-v20-latin-500.woff2": {
     "file": "assets/manrope-v20-latin-500-BYYD-dBL.woff2",
@@ -31,6 +35,14 @@
   "src/fonts/manrope-v20-latin-regular.woff2": {
     "file": "assets/manrope-v20-latin-regular-PaqtzbVb.woff2",
     "src": "src/fonts/manrope-v20-latin-regular.woff2"
+  },
+  "src/fonts/paytone-one-v25-latin-regular.woff2": {
+    "file": "assets/paytone-one-v25-latin-regular-CUTjhAbn.woff2",
+    "src": "src/fonts/paytone-one-v25-latin-regular.woff2"
+  },
+  "src/fonts/ultra-v25-latin-regular.woff2": {
+    "file": "assets/ultra-v25-latin-regular-DV69c3Il.woff2",
+    "src": "src/fonts/ultra-v25-latin-regular.woff2"
   },
   "src/js/theme.js": {
     "file": "assets/theme--JyG5IAn.js",
