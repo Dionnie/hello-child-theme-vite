@@ -17,7 +17,8 @@ textarea {
   resize: none;
 }
 
-button {
+button,
+a.elementor-button {
   @include button-variant(colors.$primary-800);
 }
 
