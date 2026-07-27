@@ -1,57 +1,30 @@
-@mixin wc-alert($theme) {
-  $color-main: var(--color-#{$theme}-500);
-  $color-bg: var(--color-#{$theme}-50);
-
-  border: 1px solid $color-main;
-  background-color: $color-bg;
-
-  &::before {
-    color: $color-main;
-  }
-
-  &:focus-visible {
-    outline: none;
-    color: $color-bg;
-    background-color: $color-main;
-    z-index: 1;
-
-    &::before {
-      color: $color-bg;
-    }
-  }
-
-  & button,
-  & a {
-    background-color: $color-main !important;
-    border: 1px solid $color-main !important;
-    color: #fff !important;
-  }
-}
-
+@use "../abstracts/__colors" as colors;
 .woocommerce-error,
 .woocommerce-message,
 .woocommerce-info,
 .woocommerce-success {
   display: flex;
-  align-items: center;
+  flex-wrap: nowrap;
+  align-items: start;
+  gap: 1em;
+  padding: 1em;
 
-  border-radius: 4px;
-  margin-bottom: 1rem;
-  transition:
-    outline 0.3s ease,
-    background-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
+  background-color: #fff;
 
-$alerts: (
-  "error": "error",
-  "message": "info",
-  "info": "info",
-  "success": "success",
-);
+  &:focus-visible {
+    outline: 2px solid rgba(grey, 0.4);
+    outline-offset: 3px;
+  }
 
-@each $type, $theme in $alerts {
-  .woocommerce-#{$type} {
-    @include wc-alert($theme);
+  &::before {
+    position: initial;
+  }
+
+  &::after {
+    position: absolute;
+  }
+
+  & a.wc-forward {
+    margin-left: auto;
   }
 }

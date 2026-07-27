@@ -14,6 +14,13 @@ get_header();
 
 <main id="main" class="site-main custom-shop-container" role="main">
 
+    <?php
+    /**
+     * Include WooCommerce Breadcrumbs
+     */
+    woocommerce_breadcrumb();
+    ?>
+
     <?php if (apply_filters('woocommerce_show_page_title', true)) : ?>
         <h1 class="page-title"><?php woocommerce_page_title(); ?></h1>
     <?php endif; ?>

@@ -1,3 +1,5 @@
+@use "../abstracts/_typography" as typography;
+
 @use "./globals.scss";
 @use "./buttons.scss";
 @use "./layout.scss";
@@ -20,7 +22,7 @@ body.woocommerce-shop .content-area,
 body.single-product .content-area {
   padding-inline-start: max(2rem, calc((100% - 1280px) / 2));
   padding-inline-end: max(2rem, calc((100% - 1280px) / 2));
-  padding-block: 5rem;
+  padding-block: 4rem;
 
   @media (max-width: 767px) {
     & {
@@ -53,17 +55,15 @@ body.single-product .content-area {
 
 .woocommerce {
   h1 {
-    font-size: var(--step-3);
+    @include typography.h3;
   }
 
   h2 {
-    font-size: var(--step-2);
+    @include typography.h4;
   }
 
   h3 {
-    font-size: var(--step-2);
-    line-height: 1;
-    margin-block: 0.6em;
+    @include typography.h5;
   }
 }
 
@@ -76,4 +76,57 @@ body.single-product .content-area {
   & ~ form {
     margin: 0.8rem 0 1rem 0;
   }
+}
+
+.woocommerce ul.products li.product-category a img {
+  border-radius: 12px;
+
+  margin: 0 auto;
+  margin-bottom: 1rem;
+}
+
+.woocommerce .product-category a {
+  text-align: center;
+}
+
+.woocommerce-form {
+}
+
+.woocommerce-form,
+.woocommerce form.checkout_coupon,
+.woocommerce form.login,
+.woocommerce form.register,
+.woocommerce form.woocommerce-form-track-order {
+  border: 1px solid #cfc8d8;
+  padding: 1.2em;
+  border-radius: 5px;
+  background-color: white;
+}
+
+.woocommerce .woocommerce-form-track-order {
+  & .form-row {
+    float: none;
+    width: 100%;
+    max-width: 55ch;
+  }
+}
+
+#yith-wapo-container {
+  margin-bottom: 1.5em;
+}
+
+.yith-wapo-addon {
+  margin-bottom: 0.6rem;
+}
+
+#yith-wapo-addon-1 {
+  margin-top: 0;
+}
+
+.yith-wapo-addon {
+  background-color: transparent !important;
+}
+
+.yith-wapo-addon .wapo-addon-title {
+  @include typography.text;
 }

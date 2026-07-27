@@ -18,7 +18,7 @@ textarea {
 }
 
 button,
-a.elementor-button {
+.elementor-kit-5 .elementor-button {
   @include button-variant(colors.$primary-800);
 }
 

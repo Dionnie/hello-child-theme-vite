@@ -2,7 +2,8 @@
 @use "../abstracts/__colors" as colors;
 
 .woocommerce div.product div.images img {
-  border-radius: 1em;
+  border-radius: 12px;
+  border: 1px solid colors.$neutral-200;
 }
 
 #main #review_form #respond p {
@@ -17,9 +18,11 @@
 .woocommerce:where(body:not(.woocommerce-uses-block-theme))
   div.product
   span.price {
-  color: var(--color-primary-500);
-  font-weight: 600;
-  font-size: var(--head-5);
+  color: colors.$primary-800;
+}
+
+.woocommerce .single_variation_wrap .woocommerce-variation {
+  margin-bottom: 1em;
 }
 
 .woocommerce:where(body:not(.woocommerce-uses-block-theme)) div.product .stock {
@@ -34,8 +37,8 @@
 }
 
 .woocommerce div.product .woocommerce-tabs ul.tabs li {
-  border: 1px solid var(--color-primary-200);
-  background-color: var(--color-primary-100);
+  border: 1px solid colors.$neutral-300;
+  background-color: colors.$primary-100;
   color: var(--color-primary-900);
   display: inline-block;
   position: relative;
@@ -51,10 +54,23 @@
   width: 100%;
   bottom: 0;
   left: 0;
-  border-bottom: 1px solid var(--color-primary-200);
+  border-bottom: 1px solid colors.$neutral-300;
   z-index: 1;
 }
 
 .woocommerce div.product .woocommerce-tabs ul.tabs li a {
   font-weight: 600;
+}
+.variations {
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border-collapse: collapse;
+  }
 }

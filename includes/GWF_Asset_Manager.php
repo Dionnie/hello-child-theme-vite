@@ -61,8 +61,14 @@ class GWF_Asset_Manager
         $vite_helper = new GWF_Vite_Bridge();
 
         $entries = [
-            'src/js/theme.js',
-            'src/css/theme.scss',
+            'src/js/theme.js' => [
+                'deps'      => [],
+                'in_footer' => true,
+            ],
+            'src/css/theme.scss' => [
+                // This ensures your theme CSS loads AFTER Elementor's frontend CSS
+                'deps' => ['elementor-frontend'],
+            ],
         ];
 
         $vite_helper->enqueue($entries);

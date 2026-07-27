@@ -12,6 +12,7 @@
     @include button-variant(colors.$primary-700);
     padding-inline: 1rem;
     text-align: center;
+    line-height: 1;
   }
 
   input[type="number"] {
@@ -29,5 +30,5 @@
 }
 
 .woocommerce div.product form.cart div.quantity {
-  margin: 0 12px 0 0;
+  margin: 0 1em 1em 0;
 }

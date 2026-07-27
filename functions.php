@@ -91,3 +91,53 @@ function woocommerce_checkout_coupon_form_custom()
 
 // Disable block-based cart
 add_filter('woocommerce_blocks_enable_cart', '__return_false');
+
+
+/**
+ * @snippet       Print List of Category IDs @ Product Categories Admin
+ * @how-to        businessbloomer.com/woocommerce-customization
+ * @author        Rodolfo Melogli, Business Bloomer
+ * @compatible    WooCommerce 8
+ * @community     https://businessbloomer.com/club/
+ */
+
+add_action('product_cat_pre_add_form', 'bbloomer_list_all_product_cat_ids', 5);
+
+function bbloomer_list_all_product_cat_ids()
+{
+    $ids = '';
+    $categories = get_categories(array('taxonomy' => 'product_cat', 'fields' => 'ids'));
+    echo 'Category IDs: ' . implode(', ', $categories);
+}
+
+
+add_filter('woocommerce_product_subcategories_args', 'force_restaurant_subcategories_on_shop');
+function force_restaurant_subcategories_on_shop($args)
+{
+    // Only apply this to the main shop page
+    if (is_shop() && ! is_product_category()) {
+
+        // Find the ID of your 'restaurant' category (ensure the slug matches)
+        $restaurant_term = get_term_by('slug', 'restaurant', 'product_cat');
+
+        if ($restaurant_term) {
+            // Force the shop page to look for children of 'Restaurant' instead of top-level categories
+            $args['parent'] = $restaurant_term->term_id;
+        }
+    }
+    return $args;
+}
+
+
+add_action('template_redirect', 'custom_cart_js_script');
+function custom_cart_js_script()
+{
+    if (! is_cart()) return;
+    wc_enqueue_js("var timeout; 
+    $(document.body).on('change input', 'input.qty', function(){
+        if ( timeout !== undefined ) clearTimeout( timeout );
+        timeout = setTimeout(function() {
+            $('[name=update_cart]').trigger('click'); // trigger cart update
+        }, 300 );
+    });");
+}
