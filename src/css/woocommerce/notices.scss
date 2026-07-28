@@ -1,4 +1,4 @@
-@use "../abstracts/__colors" as colors;
+@use "../core/colors" as colors;
 .woocommerce-error,
 .woocommerce-message,
 .woocommerce-info,
@@ -10,6 +10,13 @@
   padding: 1em;
 
   background-color: #fff;
+
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+
+  border-bottom: 1px solid rgba(grey, 0.4);
+  border-left: 1px solid rgba(grey, 0.4);
+  border-right: 1px solid rgba(grey, 0.4);
 
   &:focus-visible {
     outline: 2px solid rgba(grey, 0.4);
@@ -26,5 +33,9 @@
 
   & a.wc-forward {
     margin-left: auto;
+  }
+
+  & > ul {
+    display: block;
   }
 }

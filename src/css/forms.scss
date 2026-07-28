@@ -1,14 +1,12 @@
-@use "./abstracts/variables.scss" as *;
-@use "./abstracts/_buttons" as *;
-@use "./abstracts/__colors" as colors;
+@use "./core";
 
 input,
 textarea,
 select,
 button {
-  border: $form-border;
-  border-radius: $form-border-radius;
-  padding: $form-padding;
+  border: red;
+  border-radius: 8px;
+  padding: 20px;
   font-size: inherit;
   line-height: inherit;
 }
@@ -19,25 +17,25 @@ textarea {
 
 button,
 .elementor-kit-5 .elementor-button {
-  @include button-variant(colors.$primary-800);
+  @include core.btn-primary;
 }
 
 input[type="radio"],
 input[type="checkbox"] {
-  accent-color: $input-accent-color;
+  accent-color: red;
 }
 
 input[type="checkbox"] {
-  width: $checkbox-size;
-  height: $checkbox-size;
+  width: 15px;
+  height: 15px;
   cursor: pointer;
 }
 
-select {
+/*select {
   padding-right: $select-padding-right;
   background: $select-arrow-icon no-repeat;
   background-position: $select-bg-position;
   -moz-appearance: none;
   -webkit-appearance: none;
   appearance: none;
-}
+}*/

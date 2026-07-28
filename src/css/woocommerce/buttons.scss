@@ -1,5 +1,4 @@
-@use "../abstracts/_buttons" as *;
-@use "../abstracts/__colors" as colors;
+@use "../core";
 
 .woocommerce:where(body:not(.woocommerce-block-theme-has-button-styles))
   #respond
@@ -31,5 +30,5 @@
   )
   .woocommerce
   input.button {
-  @include button-variant(colors.$primary-600);
+  @include core.btn-primary;
 }

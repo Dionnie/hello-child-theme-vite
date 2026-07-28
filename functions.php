@@ -141,3 +141,25 @@ function custom_cart_js_script()
         }, 300 );
     });");
 }
+
+
+add_filter('woocommerce_checkout_fields', 'simplify_woocommerce_checkout_billing');
+
+function simplify_woocommerce_checkout_billing($fields)
+{
+
+    // Remove the physical address fields
+    unset($fields['billing']['billing_company']);
+    unset($fields['billing']['billing_country']);
+    unset($fields['billing']['billing_address_1']);
+    unset($fields['billing']['billing_address_2']);
+    unset($fields['billing']['billing_city']); // This is the "Suburb" field
+    unset($fields['billing']['billing_state']);
+    unset($fields['billing']['billing_postcode']);
+
+    // Make the phone number field mandatory
+    $fields['billing']['billing_phone']['required'] = true;
+
+
+    return $fields;
+}

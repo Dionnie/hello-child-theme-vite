@@ -1,3 +1,5 @@
+@use "../core";
+
 .woocommerce .woocommerce-form-login .woocommerce-form-login__rememberme {
   display: block;
   margin-bottom: 0.5em;
@@ -73,9 +75,7 @@
 }
 
 .woocommerce .woocommerce-customer-details address {
-  padding: 1rem;
-  border-radius: 4px;
-  border: 1px solid var(--color-neutral-300);
+  @include core.panel-primary;
 }
 
 .woocommerce-account p:has(> button) {

@@ -1,5 +1,4 @@
-@use "../abstracts/_buttons" as *;
-@use "../abstracts/__colors" as colors;
+@use "../core";
 
 .woocommerce .quantity {
   & {
@@ -9,7 +8,7 @@
   }
 
   .qty-set {
-    @include button-variant(colors.$primary-700);
+    @include core.btn-primary;
     padding-inline: 1rem;
     text-align: center;
     line-height: 1;

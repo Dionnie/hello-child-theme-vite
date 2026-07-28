@@ -1,5 +1,4 @@
-@use "../abstracts/_buttons" as *;
-@use "../abstracts/__colors" as colors;
+@use "../core";
 
 #add_payment_method #payment,
 .woocommerce-cart #payment,
@@ -11,13 +10,13 @@
 #add_payment_method #payment div.payment_box,
 .woocommerce-cart #payment div.payment_box,
 .woocommerce-checkout #payment div.payment_box {
-  background-color: #fff;
+  background-color: core.$color-accent-50;
 }
 
 #add_payment_method #payment div.payment_box::before,
 .woocommerce-cart #payment div.payment_box::before,
 .woocommerce-checkout #payment div.payment_box::before {
-  border: 1em solid #fff;
+  border: 1em solid core.$color-accent-50;
   border-right-color: transparent;
   border-left-color: transparent;
   border-top-color: transparent;
@@ -31,7 +30,7 @@
 
 .woocommerce #payment #place_order,
 .woocommerce-page #payment #place_order {
-  @include button-variant(colors.$secondary-600);
+  @include core.btn-secondary;
   width: 100%;
   padding: 1rem 1.5rem;
 }
@@ -44,4 +43,8 @@
 .woocommerce-privacy-policy-text {
   font-size: 16px;
   margin-bottom: 1rem;
+}
+
+.woocommerce-thankyou-order-details {
+  @include core.panel-primary;
 }

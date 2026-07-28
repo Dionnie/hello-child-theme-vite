@@ -1,9 +1,8 @@
-@use "../abstracts/_buttons" as *;
-@use "../abstracts/__colors" as colors;
+@use "../core";
 
 .woocommerce div.product div.images img {
   border-radius: 12px;
-  border: 1px solid colors.$neutral-200;
+  border: 1px solid core.$color-neutral-300;
 }
 
 #main #review_form #respond p {
@@ -11,14 +10,14 @@
 }
 
 .woocommerce div.product form.cart .button {
-  @include button-variant(colors.$secondary-600);
+  @include core.btn-secondary;
 }
 
 .woocommerce:where(body:not(.woocommerce-uses-block-theme)) div.product p.price,
 .woocommerce:where(body:not(.woocommerce-uses-block-theme))
   div.product
   span.price {
-  color: colors.$primary-800;
+  color: core.$color-primary-800;
 }
 
 .woocommerce .single_variation_wrap .woocommerce-variation {
@@ -37,8 +36,8 @@
 }
 
 .woocommerce div.product .woocommerce-tabs ul.tabs li {
-  border: 1px solid colors.$neutral-300;
-  background-color: colors.$primary-100;
+  border: 1px solid core.$color-neutral-300;
+  background-color: core.$color-primary-100;
   color: var(--color-primary-900);
   display: inline-block;
   position: relative;
@@ -54,7 +53,7 @@
   width: 100%;
   bottom: 0;
   left: 0;
-  border-bottom: 1px solid colors.$neutral-300;
+  border-bottom: 1px solid core.$color-neutral-300;
   z-index: 1;
 }
 

@@ -1,0 +1,69 @@
+// src/css/globals/mixins/_buttons.scss
+
+@use "sass:color";
+// This loads _index.scss from the abstracts folder and namespaces it as "core"
+@use "./colors" as colors;
+
+// 1. The Base Mixin (Private)
+@mixin _base-button-variant($bg-color, $text-color: #fff, $radius: 8px) {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-size: inherit;
+  line-height: 1;
+  font-weight: 400;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: $radius;
+
+  background-color: $bg-color;
+  color: $text-color;
+
+  transition:
+    background-color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out,
+    transform 0.1s ease;
+
+  &:hover {
+    background-color: color.mix(#000, $bg-color, 8%);
+    border-color: color.mix(#000, $bg-color, 8%);
+    text-decoration: none;
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline: 3px solid color.change($bg-color, $alpha: 0.4);
+    outline-offset: 2px;
+  }
+
+  &:active {
+    background-color: color.mix(#000, $bg-color, 15%);
+    border-color: color.mix(#000, $bg-color, 15%);
+    transform: scale(0.98);
+  }
+
+  &:disabled,
+  &.is-disabled {
+    background-color: #e0e0e0;
+    border-color: #e0e0e0;
+    color: #a0a0a0;
+    cursor: not-allowed;
+    transform: none;
+    pointer-events: none;
+  }
+}
+
+// 2. The Pre-configured Wrappers (Public)
+// These lock in your colors so you never have to pass variables manually again.
+@mixin primary {
+  @include _base-button-variant(colors.$primary-500);
+}
+
+@mixin secondary {
+  @include _base-button-variant(colors.$secondary-500);
+}
+
+@mixin danger {
+  @include _base-button-variant(colors.$danger-500);
+}

@@ -1,0 +1,8 @@
+@use "./colors" as colors;
+
+@mixin primary {
+  background: colors.$primary-100;
+  padding: 1em;
+  border-radius: 6px;
+  border: 1px solid colors.$primary-300;
+}

@@ -1,5 +1,4 @@
-@use "../abstracts/_buttons" as *;
-@use "../abstracts/__colors" as colors;
+@use "../core";
 
 .woocommerce nav.woocommerce-pagination {
   margin-top: 60px;
@@ -18,7 +17,7 @@
 
 .woocommerce nav.woocommerce-pagination ul li a,
 .woocommerce nav.woocommerce-pagination ul li span {
-  @include button-variant(colors.$primary-700);
+  @include core.btn-primary;
   padding-inline: 1rem;
   text-align: center;
 }

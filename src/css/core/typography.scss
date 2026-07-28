@@ -1,6 +1,6 @@
-@use "./__colors" as colors;
+@use "./colors" as colors;
 
-@use "./__utopia" as utopia with (
+@use "./utopia" as utopia with (
   $utopia-min-viewport: 320,
   $utopia-max-viewport: 1280,
   $utopia-min-base: 16,

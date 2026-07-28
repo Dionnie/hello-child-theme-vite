@@ -1,4 +1,4 @@
-@use "../abstracts/_typography" as typography;
+@use "../core";
 
 @use "./globals.scss";
 @use "./buttons.scss";
@@ -6,6 +6,7 @@
 @use "./table.scss";
 @use "./notices.scss";
 @use "./product-grid.scss";
+@use "./product-grid__item-category.scss";
 @use "./product-grid__item.scss";
 @use "./product-grid__pagination.scss";
 @use "./single-product.scss";
@@ -16,6 +17,8 @@
 @use "./coupon.scss";
 @use "./add-to-cart.scss";
 @use "./my-account.scss";
+@use "./variations.scss";
+@use "./yith-wapo.scss";
 
 body.archive .content-area,
 body.woocommerce-shop .content-area,
@@ -33,21 +36,50 @@ body.single-product .content-area {
   }
 }
 
-.woocommerce-form {
-  background-color: #fff;
-}
-
-.select2-container--default
+.woocommerce
+  .select2-container--default
   .select2-results__option--highlighted[aria-selected],
-.select2-container--default
+.woocommerce
+  .select2-container--default
   .select2-results__option--highlighted[data-selected] {
   background-color: var(--color-primary-500);
   color: #fff;
 }
 
-.select2-container--default .select2-results > .select2-results__options {
+.woocommerce
+  .select2-container--default
+  .select2-results
+  > .select2-results__options {
   background-color: #fafbf9;
 }
+
+:where(.woocommerce)
+  .woocommerce-invalid-required-field
+  .select2-container
+  .select2-selection--single
+  .select2-selection__arrow {
+  display: block;
+}
+
+:where(.woocommerce)
+  .woocommerce-validated
+  .select2-container
+  .select2-selection--single
+  .select2-selection__arrow {
+  display: none;
+}
+
+/*.woocommerce form .form-row:not(.woocommerce-validated) label {
+  color: inherit;
+}
+
+.woocommerce
+  form
+  .form-row:not(.woocommerce-validated)
+  .select2-container:not(.select2-container--open)
+  .select2-selection {
+  border-color: var(--wc-form-border-color);
+}*/
 
 .woocommerce .star-rating {
   color: var(--color-accent-500);
@@ -55,41 +87,35 @@ body.single-product .content-area {
 
 .woocommerce {
   h1 {
-    @include typography.h3;
+    @include core.font-h3;
   }
 
   h2 {
-    @include typography.h4;
+    @include core.font-h4;
   }
 
   h3 {
-    @include typography.h5;
+    @include core.font-h5;
   }
 }
 
 // Fix spacing of toggable forms e.g. login form or coupon form on checkout
-.woocommerce div[class$="-toggle"] {
+.woocommerce divx[class$="-toggle"] {
   & > div.woocommerce-info {
     margin: 0;
+  }
+
+  & ~ form.login:not([style*="display: none"]) {
+    margin-bottom: 2em;
+  }
+
+  &:has(~ form.login[style*="display: none"]) {
+    margin-bottom: 2em;
   }
 
   & ~ form {
     margin: 0.8rem 0 1rem 0;
   }
-}
-
-.woocommerce ul.products li.product-category a img {
-  border-radius: 12px;
-
-  margin: 0 auto;
-  margin-bottom: 1rem;
-}
-
-.woocommerce .product-category a {
-  text-align: center;
-}
-
-.woocommerce-form {
 }
 
 .woocommerce-form,
@@ -103,30 +129,14 @@ body.single-product .content-area {
   background-color: white;
 }
 
-.woocommerce .woocommerce-form-track-order {
-  & .form-row {
-    float: none;
-    width: 100%;
-    max-width: 55ch;
-  }
+#coderockz_woo_delivery_setting_wrapper {
+  margin-bottom: 1em;
 }
 
-#yith-wapo-container {
-  margin-bottom: 1.5em;
+.coupon-form:has(td:empty) {
+  display: none;
 }
 
-.yith-wapo-addon {
-  margin-bottom: 0.6rem;
-}
-
-#yith-wapo-addon-1 {
-  margin-top: 0;
-}
-
-.yith-wapo-addon {
-  background-color: transparent !important;
-}
-
-.yith-wapo-addon .wapo-addon-title {
-  @include typography.text;
+ul.wc-item-meta {
+  padding: 0;
 }

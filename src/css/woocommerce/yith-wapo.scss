@@ -1,0 +1,21 @@
+@use "../core/typography" as typography;
+
+#yith-wapo-container {
+  margin-bottom: 1.5em;
+}
+
+.yith-wapo-addon {
+  margin-bottom: 0.6rem;
+}
+
+#yith-wapo-addon-1 {
+  margin-top: 0;
+}
+
+.yith-wapo-addon {
+  background-color: transparent !important;
+}
+
+.yith-wapo-addon .wapo-addon-title {
+  @include typography.text;
+}

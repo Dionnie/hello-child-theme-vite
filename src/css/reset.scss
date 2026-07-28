@@ -3,6 +3,9 @@ see https://www.joshwcomeau.com/css/custom-css-reset/
 */
 
 /* 1. Box-sizing model */
+
+@use "./core";
+
 *,
 *::before,
 *::after {
@@ -91,8 +94,5 @@ mark {
 
 address,
 fieldset {
-  background: var(--color-neutral-200);
-  padding: 1rem;
-  border-radius: 4px;
-  border: 1px solid var(--color-neutral-300);
+  @include core.panel-primary;
 }
