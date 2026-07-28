@@ -2,11 +2,27 @@
 
 input,
 textarea,
-select,
-button {
-  border: red;
+select {
+  background-color: #fff;
+  padding: 0.5em 1.2em;
+  font-size: inherit;
+  line-height: inherit;
   border-radius: 8px;
-  padding: 20px;
+  border: 1px solid core.$color-neutral-300;
+
+  &:focus-visible {
+    outline: 2px solid core.$color-neutral-300;
+    outline-offset: 2px;
+  }
+}
+
+.woocommerce div.product form.cart .variations select {
+  background-color: #fff;
+}
+
+button {
+  border-radius: 8px;
+  padding: 0.5em 1.2em;
   font-size: inherit;
   line-height: inherit;
 }
@@ -22,16 +38,17 @@ button,
 
 input[type="radio"],
 input[type="checkbox"] {
-  accent-color: red;
+  accent-color: core.$color-accent-500;
 }
 
 input[type="checkbox"] {
-  width: 15px;
-  height: 15px;
+  width: 20px;
+  height: 20px;
   cursor: pointer;
 }
 
-/*select {
+/*
+select {
   padding-right: $select-padding-right;
   background: $select-arrow-icon no-repeat;
   background-position: $select-bg-position;

@@ -1,6 +1,6 @@
 {
   "src/css/theme.scss": {
-    "file": "assets/theme-B5FpZNLr.css",
+    "file": "assets/theme-CHzgQSdq.css",
     "src": "src/css/theme.scss",
     "isEntry": true,
     "name": "theme",
@@ -35,14 +35,6 @@
   "src/fonts/manrope-v20-latin-regular.woff2": {
     "file": "assets/manrope-v20-latin-regular-PaqtzbVb.woff2",
     "src": "src/fonts/manrope-v20-latin-regular.woff2"
-  },
-  "src/fonts/paytone-one-v25-latin-regular.woff2": {
-    "file": "assets/paytone-one-v25-latin-regular-CUTjhAbn.woff2",
-    "src": "src/fonts/paytone-one-v25-latin-regular.woff2"
-  },
-  "src/fonts/ultra-v25-latin-regular.woff2": {
-    "file": "assets/ultra-v25-latin-regular-DV69c3Il.woff2",
-    "src": "src/fonts/ultra-v25-latin-regular.woff2"
   },
   "src/js/theme.js": {
     "file": "assets/theme--JyG5IAn.js",

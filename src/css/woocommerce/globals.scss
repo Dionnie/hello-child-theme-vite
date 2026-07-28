@@ -1,0 +1,34 @@
+@use "../core/colors.scss" as *;
+
+:root {
+  /* Brand / WooCommerce Base */
+  --woocommerce: #{$primary-500};
+
+  /* Utility Colors */
+  --wc-green: #{$success-500};
+  --wc-red: #{$error-500};
+  --wc-orange: #{$warning-500};
+  --wc-blue: #{$info-500};
+
+  /* Primary (30% - standard buttons, main UI elements) */
+  --wc-primary: #{$primary-500};
+  --wc-primary-text: #{$white};
+
+  /* Secondary (Urgent Action Buttons / Add to Cart / Badges) */
+  --wc-secondary: #{$secondary-500};
+  --wc-secondary-text: #{$white};
+
+  /* Highlights (10% - Accents, links, callouts) */
+  --wc-highlight: #{$accent-500};
+  --wc-highligh-text: #{$white};
+
+  /* Backgrounds & Text (60% - Site neutral foundations) */
+  --wc-content-bg: #{$white};
+  --wc-subtext: #{$neutral-500};
+
+  /* Form & Component Styling */
+  --wc-form-border-color: #{$neutral-300};
+  --wc-form-border-radius: 8px;
+  --wc-form-border-width: 1px;
+  --wc-card-border-radius: 120px;
+}

@@ -57,11 +57,11 @@
 // 2. The Pre-configured Wrappers (Public)
 // These lock in your colors so you never have to pass variables manually again.
 @mixin primary {
-  @include _base-button-variant(colors.$primary-500);
+  @include _base-button-variant(colors.$primary-700);
 }
 
 @mixin secondary {
-  @include _base-button-variant(colors.$secondary-500);
+  @include _base-button-variant(colors.$secondary-600);
 }
 
 @mixin danger {

@@ -1,3 +1,5 @@
+@use "../core";
+
 .woocommerce ul.products li.product .woocommerce-placeholder,
 .woocommerce ul.products li.product .attachment-woocommerce_thumbnail {
   border-radius: 8px;
@@ -20,11 +22,12 @@
 .woocommerce ul.products li.product .woocommerce-loop-category__title,
 .woocommerce ul.products li.product .woocommerce-loop-product__title,
 .woocommerce ul.products li.product h3 {
-  color: var(--color-primary-900);
+  color: core.$color-primary-900;
 }
 
 .woocommerce ul.products li.product .price {
-  color: var(--color-primary-500);
+  @include core.font-text;
+  color: core.$color-primary-700;
   font-weight: 600;
 }
 
