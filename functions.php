@@ -62,15 +62,7 @@ $performance_optimizer = new GWF_Performance_Optimizer();
 $performance_optimizer->run();
 
 
-// Output minus button before quantity input
-add_action('woocommerce_before_quantity_input_field', function () {
-    echo '<button type="button" class="qty-set qty-minus">-</button>';
-});
 
-// Output plus button after quantity input
-add_action('woocommerce_after_quantity_input_field', function () {
-    echo '<button type="button" class="qty-set qty-plus">+</button>';
-});
 
 // https://stackoverflow.com/questions/62893614/move-coupon-form-before-subtotal-in-woocommerce-checkout
 remove_action('woocommerce_before_checkout_form', 'woocommerce_checkout_coupon_form', 10);
@@ -129,37 +121,10 @@ function force_restaurant_subcategories_on_shop($args)
 }
 
 
-add_action('template_redirect', 'custom_cart_js_script');
-function custom_cart_js_script()
-{
-    if (! is_cart()) return;
-    wc_enqueue_js("var timeout; 
-    $(document.body).on('change input', 'input.qty', function(){
-        if ( timeout !== undefined ) clearTimeout( timeout );
-        timeout = setTimeout(function() {
-            $('[name=update_cart]').trigger('click'); // trigger cart update
-        }, 300 );
-    });");
-}
 
 
-add_filter('woocommerce_checkout_fields', 'simplify_woocommerce_checkout_billing');
-
-function simplify_woocommerce_checkout_billing($fields)
-{
-
-    // Remove the physical address fields
-    unset($fields['billing']['billing_company']);
-    unset($fields['billing']['billing_country']);
-    unset($fields['billing']['billing_address_1']);
-    unset($fields['billing']['billing_address_2']);
-    unset($fields['billing']['billing_city']); // This is the "Suburb" field
-    unset($fields['billing']['billing_state']);
-    unset($fields['billing']['billing_postcode']);
-
-    // Make the phone number field mandatory
-    $fields['billing']['billing_phone']['required'] = true;
-
-
-    return $fields;
-}
+require_once get_stylesheet_directory() . '/includes/woocommerce/WC_Quantity_Buttons_Manager.php';
+require_once get_stylesheet_directory() . '/includes/woocommerce/WC_Checkout_Fields_Manager.php';
+require_once get_stylesheet_directory() . '/includes/woocommerce/WP_Pickup_Checkout_Manager.php';
+require_once get_stylesheet_directory() . '/includes/woocommerce/WC_Minimum_Order_Manager.php';
+require_once get_stylesheet_directory() . '/includes/woocommerce/WC_Conditional_Gateways_Manager.php';
