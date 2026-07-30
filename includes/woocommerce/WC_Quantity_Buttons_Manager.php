@@ -23,8 +23,8 @@ if (!class_exists('WC_Quantity_Buttons_Manager')) {
             // Output plus button after quantity input
             add_action('woocommerce_after_quantity_input_field', [$this, 'add_plus_button']);
 
-            // Enqueue cart auto-update JavaScript
-            add_action('template_redirect', [$this, 'enqueue_auto_update_cart_js']);
+            // Enqueue cart auto-update JavaScript using standard WP hook
+            add_action('wp_enqueue_scripts', [$this, 'enqueue_auto_update_cart_js']);
         }
 
         /**
@@ -57,23 +57,27 @@ if (!class_exists('WC_Quantity_Buttons_Manager')) {
         public function enqueue_auto_update_cart_js()
         {
             // Only load this script on the cart page
-            if (!is_cart()) {
+            if (!function_exists('is_cart') || !is_cart()) {
                 return;
             }
 
             $delay = absint($this->config['debounce_delay']);
 
+            // Note: Manually wrapping in jQuery(document).ready since wp_add_inline_script doesn't do it automatically
             $js = "
-                var timeout; 
-                $(document.body).on('change input', 'input.qty', function(){
-                    if ( timeout !== undefined ) clearTimeout( timeout );
-                    timeout = setTimeout(function() {
-                        $('[name=update_cart]').trigger('click'); // trigger cart update
-                    }, {$delay} );
+                jQuery(function($){
+                    var timeout; 
+                    $(document.body).on('change input', 'input.qty', function(){
+                        if ( timeout !== undefined ) clearTimeout( timeout );
+                        timeout = setTimeout(function() {
+                            $('[name=update_cart]').trigger('click'); // trigger cart update
+                        }, {$delay} );
+                    });
                 });
             ";
 
-            wc_enqueue_js($js);
+            // Attach the inline script to the standard 'jquery' handle
+            wp_add_inline_script('jquery', $js);
         }
     }
 

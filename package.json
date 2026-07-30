@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@vitejs/plugin-react-swc": "^4.2.2",
+    "flatpickr": "^4.6.13",
     "laravel-vite-plugin": "^2.0.1",
     "vite": "^7.3.0",
     "vite-plugin-browser-sync": "^6.0.0"

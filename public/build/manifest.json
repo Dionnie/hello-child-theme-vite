@@ -1,6 +1,15 @@
 {
+  "src/css/flatpickr.css": {
+    "file": "assets/flatpickr-CksuuEqD.css",
+    "src": "src/css/flatpickr.css",
+    "isEntry": true,
+    "name": "flatpickr",
+    "names": [
+      "flatpickr.css"
+    ]
+  },
   "src/css/theme.scss": {
-    "file": "assets/theme-mRWF-19P.css",
+    "file": "assets/theme-Bn3vcnWi.css",
     "src": "src/css/theme.scss",
     "isEntry": true,
     "name": "theme",
@@ -39,6 +48,12 @@
   "src/fonts/paytone-one-v25-latin-regular.woff2": {
     "file": "assets/paytone-one-v25-latin-regular-CUTjhAbn.woff2",
     "src": "src/fonts/paytone-one-v25-latin-regular.woff2"
+  },
+  "src/js/flatpickr.js": {
+    "file": "assets/flatpickr-B5gdTS3E.js",
+    "name": "flatpickr",
+    "src": "src/js/flatpickr.js",
+    "isEntry": true
   },
   "src/js/theme.js": {
     "file": "assets/theme--JyG5IAn.js",

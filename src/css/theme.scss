@@ -4,6 +4,29 @@
 @use "./table.scss";
 @use "./woocommerce/woocommerce.scss";
 
+.elementor-widget-heading {
+  // H1 Preset
+  &.preset-h1 {
+    .elementor-heading-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  // Eyebrow Preset
+  &.text-eyebrow {
+    .elementor-heading-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--theme-color-primary);
+    }
+  }
+}
+
 ::-webkit-scrollbar {
   width: 10px;
 }

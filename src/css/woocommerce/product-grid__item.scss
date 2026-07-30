@@ -1,5 +1,9 @@
 @use "../core";
 
+.woocommerce ul.products li.product {
+  min-width: 0;
+}
+
 .woocommerce ul.products li.product .woocommerce-placeholder,
 .woocommerce ul.products li.product .attachment-woocommerce_thumbnail {
   border-radius: 8px;

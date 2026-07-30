@@ -1,4 +1,4 @@
-@use "../core/typography" as typography;
+@use "../core";
 
 #yith-wapo-container {
   margin-bottom: 1.5em;
@@ -17,5 +17,5 @@
 }
 
 .yith-wapo-addon .wapo-addon-title {
-  @include typography.text;
+  @include core.font-text;
 }

@@ -18,6 +18,7 @@
 @use "./my-account.scss";
 @use "./variations.scss";
 @use "./yith-wapo.scss";
+@use "./thank-you.scss";
 
 body.archive .content-area,
 body.woocommerce-shop .content-area,
@@ -84,17 +85,26 @@ body.single-product .content-area {
   color: var(--color-accent-500);
 }
 
-.woocommerce {
+.privacy-policy #content,
+.page-id-15 #content,
+.search-results,
+.woocommerce .content-area,
+.woocommerce-page #content,
+.page-id-945 #content,
+.woocommerce-page div[data-elementor-type="wp-page"] {
   h1 {
     @include core.font-h3;
+    max-width: none;
   }
 
   h2 {
     @include core.font-h4;
+    max-width: none;
   }
 
   h3 {
     @include core.font-h5;
+    max-width: none;
   }
 }
 

@@ -29,7 +29,7 @@ function hello_elementor_child_scripts_styles()
         'hello-elementor-child-style',
         get_stylesheet_directory_uri() . '/style.css',
         [
-            'hello-elementor-theme-style',
+            //'hello-elementor-theme-style',
         ],
         HELLO_ELEMENTOR_CHILD_VERSION
     );
@@ -40,7 +40,7 @@ add_action('wp_enqueue_scripts', 'hello_elementor_child_scripts_styles', 20);
 
 define('GWF_THEME_PATH', get_stylesheet_directory());
 define('GWF_THEME_URL', get_stylesheet_directory_uri());
-define('GWF_THEME_SLUG', 'gift-paws-theme');
+define('GWF_THEME_SLUG', 'hello-child-theme');
 define('GWF_THEME_VERSION', '1.0.0');
 
 if (!defined('GWF_THEME_DEV_MODE')) {
@@ -121,10 +121,55 @@ function force_restaurant_subcategories_on_shop($args)
 }
 
 
-
-
 require_once get_stylesheet_directory() . '/includes/woocommerce/WC_Quantity_Buttons_Manager.php';
 require_once get_stylesheet_directory() . '/includes/woocommerce/WC_Checkout_Fields_Manager.php';
 require_once get_stylesheet_directory() . '/includes/woocommerce/WP_Pickup_Checkout_Manager.php';
 require_once get_stylesheet_directory() . '/includes/woocommerce/WC_Minimum_Order_Manager.php';
 require_once get_stylesheet_directory() . '/includes/woocommerce/WC_Conditional_Gateways_Manager.php';
+require_once get_stylesheet_directory() . '/includes/Ele_Custom_Colors.php';
+
+add_filter('the_title', 'woo_title_order_received', 10, 2);
+
+function woo_title_order_received($title, $id)
+{
+    if (
+        function_exists('is_order_received_page') &&
+        is_order_received_page() && get_the_ID() === $id
+    ) {
+        $title = "Thank you for your order!";
+    }
+    return $title;
+}
+
+
+add_filter('woocommerce_thankyou_order_received_text', 'woo_change_order_received_text', 10, 2);
+function woo_change_order_received_text($str, $order)
+{
+    $new_str = $str . ' <br>Please check your inbox for an email containing your secure payment link and order updates.';
+    return $new_str;
+}
+
+
+
+
+/**
+ * Register a custom font group in Elementor.
+ */
+add_filter('elementor/fonts/groups', function ($font_groups) {
+    // Adds a new group at the top of the typography dropdown
+    $font_groups['vite_theme_fonts'] = __('Theme Custom Fonts', 'hello-child');
+    return $font_groups;
+});
+
+/**
+ * Add the custom fonts to the new group.
+ */
+add_filter('elementor/fonts/additional_fonts', function ($additional_fonts) {
+    // The key ('Foo') MUST exactly match the font-family name in your @font-face declaration
+    $additional_fonts['Paytone One'] = 'vite_theme_fonts';
+    $additional_fonts['Manrope'] = 'vite_theme_fonts';
+
+    // You can add more here later: $additional_fonts['Bar'] = 'vite_theme_fonts';
+
+    return $additional_fonts;
+});

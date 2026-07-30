@@ -17,7 +17,12 @@ export default defineConfig({
 
   plugins: [
     laravel({
-      input: ["src/js/theme.js", "src/css/theme.scss"],
+      input: [
+        "src/js/theme.js",
+        "src/css/theme.scss",
+        "/src/css/flatpickr.css",
+        "/src/js/flatpickr.js",
+      ],
       refresh: ["**/*.php"],
     }),
     react(),

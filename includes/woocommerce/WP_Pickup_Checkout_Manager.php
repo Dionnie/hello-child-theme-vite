@@ -147,9 +147,17 @@ if (!class_exists('WC_Pickup_Checkout_Manager')) {
 
         public function enqueue_datepicker_scripts()
         {
+            $vite_helper = new GWF_Vite_Bridge();
+
+            $entries = [
+                'src/css/flatpickr.css',
+                'src/js/flatpickr.js',
+            ];
+
+
             if (is_checkout() && !is_wc_endpoint_url('order-received')) {
-                wp_enqueue_style('flatpickr-style', 'https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css', [], '4.6.13');
-                wp_enqueue_script('flatpickr-script', 'https://cdn.jsdelivr.net/npm/flatpickr', [], '4.6.13', true);
+
+                $vite_helper->enqueue($entries);
             }
         }
 

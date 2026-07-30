@@ -17,6 +17,7 @@ class GWF_Asset_Manager
 
             if ($is_vite_scripts_enabled) {
                 add_action('wp_enqueue_scripts', [$this, 'enqueue_public_assets']);
+
                 add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_assets']);
             }
         } else {
@@ -56,6 +57,8 @@ class GWF_Asset_Manager
         );
     }
 
+
+
     public function enqueue_public_assets(): void
     {
         $vite_helper = new GWF_Vite_Bridge();
@@ -69,6 +72,7 @@ class GWF_Asset_Manager
                 // This ensures your theme CSS loads AFTER Elementor's frontend CSS
                 'deps' => ['elementor-frontend'],
             ],
+
         ];
 
         $vite_helper->enqueue($entries);
